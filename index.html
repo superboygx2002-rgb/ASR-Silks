@@ -450,7 +450,9 @@ a{color:inherit;text-decoration:none;}
   border-color:var(--accent);
   box-shadow:0 8px 20px rgba(34,26,21,.12);
 }
-.cat-products{margin-top:18px;}
+.cat-products-bar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin-top:14px;padding-bottom:8px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--ink-muted);}
+.cat-products-label{font-weight:600;color:var(--ink);letter-spacing:.3px;}
+.cat-products{margin-top:12px;}
 .mosaic-frame{
   position:relative;
   aspect-ratio:1/1;
@@ -860,6 +862,7 @@ ${navHtml}
 <div class="sec" id="home-browse">
   <div class="sec-head"><div><div class="num">02 — BROWSE</div><h2>Shop by category</h2></div><div class="sub" id="browseSub">All categories · tap a category to filter</div></div>
   <div class="mosaic">${allCatItems.join("")}</div>
+  <div class="cat-products-bar"><span class="cat-products-label" id="catProductsLabel">Products shown below ↓</span><span id="catProductsHint">Showing all categories</span></div>
   <div class="edit-row cat-products" id="catProductGrid">${allCatProductsHtml}</div>
 </div>
 <div class="split-wrap">
@@ -948,11 +951,15 @@ function selectBrowseCategory(slug,shouldScroll){
     const show=(activeBrowseCat==="all")||(card.getAttribute("data-cat")===activeBrowseCat);
     card.classList.toggle("hidden",!show);
   });
+  const catObj=SHOP_CONFIG.categories.find(c=>c.slug===activeBrowseCat);
   const sub=document.getElementById("browseSub");
   if(sub){
-    const catObj=SHOP_CONFIG.categories.find(c=>c.slug===activeBrowseCat);
     sub.textContent=catObj?`${catObj.name} · tap again to show all`:"All categories · tap a category to filter";
   }
+  const lbl=document.getElementById("catProductsLabel");
+  const hint=document.getElementById("catProductsHint");
+  if(lbl)lbl.textContent=catObj?`${catObj.name} products shown below ↓`:"Products shown below ↓";
+  if(hint)hint.textContent=catObj?"Tap category again to show all":"Showing all categories";
   if(shouldScroll){
     const target=document.getElementById("home-browse");
     if(target)target.scrollIntoView({behavior:"smooth"});
